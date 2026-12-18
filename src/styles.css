@@ -277,7 +277,8 @@ body {
   position: fixed;
   top: 64px;
   right: 20px;
-  bottom: 18px;
+  bottom: auto;
+  max-height: calc(100vh - 82px);
   width: 282px;
   z-index: 20;
   display: flex;

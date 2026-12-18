@@ -5,17 +5,9 @@ import { createMugBase } from './three/mugBase.js';
 import { DESIGN_REGISTRY } from './designs/index.js';
 import { getGitReferences } from './designs/references.js';
 
-const MUG_SWATCHES = [
-  { id: 'ivory', name: 'Porcelana Marfil', hex: '#EFE9DF' },
-  { id: 'onyx', name: 'Gres Negro', hex: '#22242B' },
-  { id: 'sand', name: 'Crema Arena', hex: '#D8C7AE' },
-  { id: 'cobalt', name: 'Azul Cobalto', hex: '#243C5A' },
-  { id: 'terracotta', name: 'Terracota', hex: '#A8523B' },
-];
-
 const state = {
   designId: DESIGN_REGISTRY[0].id,
-  mugColor: MUG_SWATCHES[0].hex,
+  mugColor: '#EFE9DF',
   finish: 'glossy',
   reliefScale: 1.0,
   backdrop: 'dark',
@@ -38,11 +30,6 @@ const uploadLabelEl = document.getElementById('upload-label');
 const fileInputEl = document.getElementById('design-file-input');
 const presetGroupEl = document.getElementById('camera-presets');
 const turntableToggleEl = document.getElementById('turntable-toggle');
-const swatchRowEl = document.getElementById('swatch-row');
-const reliefSliderEl = document.getElementById('relief-slider');
-const reliefValueEl = document.getElementById('relief-value');
-const finishGroupEl = document.getElementById('finish-group');
-const backdropGroupEl = document.getElementById('backdrop-group');
 const layersSectionEl = document.getElementById('layers-section');
 const layersListEl = document.getElementById('layers-list');
 const captureBtnEl = document.getElementById('capture-btn');
@@ -372,7 +359,6 @@ function mountDesign(designId) {
 
   activeCaptionEl.textContent = `Taza ${entry.name}`;
   uploadBoxEl.hidden = !entry.supportsUpload;
-  reliefSliderEl.disabled = !entry.supportsRelief;
 
   for (const card of designListEl.querySelectorAll('.mug-card')) {
     const isActive = card.dataset.designId === entry.id;
@@ -438,56 +424,8 @@ mugCarouselEl.addEventListener('keydown', (event) => {
   }
 });
 
-// Build mug color swatches
-for (const sw of MUG_SWATCHES) {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'swatch-btn';
-  btn.style.backgroundColor = sw.hex;
-  btn.title = sw.name;
-  btn.setAttribute('aria-label', sw.name);
-  btn.classList.toggle('is-active', sw.hex === state.mugColor);
-  btn.addEventListener('click', () => {
-    state.mugColor = sw.hex;
-    mug.setColor(sw.hex);
-    for (const other of swatchRowEl.querySelectorAll('.swatch-btn')) {
-      other.classList.toggle('is-active', other === btn);
-    }
-  });
-  swatchRowEl.appendChild(btn);
-}
-
 turntableToggleEl.addEventListener('change', () => {
   studio.setAutoRotate(turntableToggleEl.checked);
-});
-
-reliefSliderEl.addEventListener('input', () => {
-  const val = parseFloat(reliefSliderEl.value);
-  state.reliefScale = val;
-  reliefValueEl.textContent = `${val.toFixed(2)}x`;
-  activeDesign?.setReliefScale?.(val);
-});
-
-finishGroupEl.addEventListener('click', (event) => {
-  const btn = event.target.closest('button[data-finish]');
-  if (!btn) return;
-  state.finish = btn.dataset.finish;
-  for (const b of finishGroupEl.querySelectorAll('button[data-finish]')) {
-    b.classList.toggle('is-active', b === btn);
-  }
-  mug.setFinish(state.finish);
-  activeDesign?.setFinish?.(state.finish);
-});
-
-backdropGroupEl.addEventListener('click', (event) => {
-  const btn = event.target.closest('button[data-backdrop]');
-  if (!btn) return;
-  state.backdrop = btn.dataset.backdrop;
-  shellEl.dataset.backdrop = state.backdrop;
-  studio.setBackdrop(state.backdrop);
-  for (const b of backdropGroupEl.querySelectorAll('button[data-backdrop]')) {
-    b.classList.toggle('is-active', b === btn);
-  }
 });
 
 fileInputEl.addEventListener('change', () => {
