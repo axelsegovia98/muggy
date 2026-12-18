@@ -59,16 +59,16 @@ export function createStudioScene(canvas) {
 
   const camera = new THREE.PerspectiveCamera(36, 1, 0.2, 100);
   const startTheta = THREE.MathUtils.degToRad(58);
-  camera.position.set(22.6 * Math.cos(startTheta), 3.8, -22.6 * Math.sin(startTheta));
+  camera.position.set(27.0 * Math.cos(startTheta), 3.4, -27.0 * Math.sin(startTheta));
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.07;
   controls.minDistance = 9.0;
-  controls.maxDistance = 30.0;
+  controls.maxDistance = 36.0;
   controls.maxPolarAngle = Math.PI * 0.56;
   controls.minPolarAngle = 0.14;
-  controls.target.set(0.0, -0.15, 0);
+  controls.target.set(0.0, -2.15, 0);
   controls.update();
 
   // Studio three-point lighting rig

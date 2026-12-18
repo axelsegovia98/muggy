@@ -1,6 +1,49 @@
 import * as THREE from 'three';
 
 /**
+ * Generates a subtle ceramic relief bump map matching the classic Yu-Gi-Oh! card back
+ * layout (slightly raised border frame + recessed central vortex oval with raised rim).
+ */
+export function createYugiohCardBackBumpMap() {
+  const w = 512;
+  const h = 746;
+
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = w;
+  bumpCanvas.height = h;
+  const bctx = bumpCanvas.getContext('2d');
+
+  // Raised outer border frame
+  bctx.fillStyle = '#E0E0E0';
+  bctx.fillRect(0, 0, w, h);
+
+  // Subtle recessed inner card field
+  const padX = Math.round(w * 0.068);
+  const padY = Math.round(h * 0.048);
+  bctx.fillStyle = '#A0A0A0';
+  bctx.fillRect(padX, padY, w - padX * 2, h - padY * 2);
+
+  // Recessed central abyssal vortex oval with soft raised rim
+  bctx.save();
+  bctx.translate(w * 0.5, h * 0.5);
+  bctx.scale(1, 1.56);
+  const bCore = bctx.createRadialGradient(0, 0, 14, 0, 0, 165);
+  bCore.addColorStop(0, '#282828');
+  bCore.addColorStop(0.56, '#3F3F3F');
+  bCore.addColorStop(0.82, '#E8E8E8');
+  bCore.addColorStop(1, '#A0A0A0');
+  bctx.fillStyle = bCore;
+  bctx.beginPath();
+  bctx.arc(0, 0, 165, 0, Math.PI * 2);
+  bctx.fill();
+  bctx.restore();
+
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.anisotropy = 4;
+  return bumpMap;
+}
+
+/**
  * Procedurally renders an unmistakable classic face-down Yu-Gi-Oh! card back
  * (toasted border, marbled dark sienna/umber field, central dark abyssal oval vortex,
  * glowing ochre spiral rim, and classic corner emblems) plus a matching ceramic bump map.

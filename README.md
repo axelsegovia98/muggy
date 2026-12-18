@@ -1,13 +1,26 @@
 # Muggy
 
-Visor web 3D interactivo de tazas cerámicas con piezas en relieve esculpidas y selector de diseños modulares.
+Visor web 3D interactivo de tazas cerámicas para mostrar ideas, relieves y referencias visuales a un artista ceramista.
 
-## Diseños incluidos
+## Diseños numerados
 
-- **Choso — Sangre Perforante:** manos y mangas junto al asa, orbe y chorro de sangre envolvente, guitarra acústica rota con astillas y cuerdas cortadas, y carta dada vuelta de Yu-Gi-Oh! partida al medio, todo en relieve cerámico regulable.
-- **Ondas de Taller:** bandas orgánicas y gotas cerámicas en relieve.
-- **Cerámica Base:** taza lisa para probar esmaltes y acabados.
-- **Estampado propio:** carga de imágenes PNG, JPG o WebP envolventes.
+- **1:** diseño con piezas en relieve esculpidas y capas activables.
+- **2:** diseño orgánico en relieve regulable.
+- **3:** taza lisa para probar esmaltes y acabados.
+- **4:** carga de imagen envolvente propia (PNG, JPG o WebP).
+
+## Imágenes de referencia desde Git
+
+Podés subir imágenes directamente al repositorio dentro de la carpeta del número de taza:
+
+- `references/1/`
+- `references/2/`
+- `references/3/`
+- `references/4/`
+
+Cualquier imagen `.jpg`, `.jpeg`, `.jfif`, `.png`, `.webp`, `.gif`, `.avif`, `.svg` o `.bmp` se detecta automáticamente durante el build (`import.meta.glob`) y aparece en la barra inferior **Referencias** de esa taza sin tocar código.
+
+También podés sumar o arrastrar imágenes desde el botón **+ Imagen** para previsualizarlas en el momento.
 
 ## Desarrollo local
 

@@ -12,13 +12,35 @@
     />
   </head>
   <body>
-    <main class="studio-shell" data-backdrop="dark">
+    <main class="studio-shell" data-backdrop="dark" data-panel-collapsed="false">
       <canvas id="studio-canvas" aria-label="Visor 3D interactivo de taza cerámica"></canvas>
 
       <header class="studio-title">
         <h1>Muggy</h1>
-        <p id="active-design-caption">Choso — Sangre Perforante</p>
+        <p id="active-design-caption">Taza 1</p>
       </header>
+
+      <nav id="mug-carousel" class="mug-carousel" aria-label="Selector de tazas">
+        <button
+          id="carousel-prev"
+          class="carousel-arrow"
+          type="button"
+          aria-label="Taza anterior"
+          title="Taza anterior"
+        >
+          ▲
+        </button>
+        <div id="design-list" class="carousel-track" role="listbox" aria-label="Tazas disponibles"></div>
+        <button
+          id="carousel-next"
+          class="carousel-arrow"
+          type="button"
+          aria-label="Siguiente taza"
+          title="Siguiente taza"
+        >
+          ▼
+        </button>
+      </nav>
 
       <button
         id="panel-toggle"
@@ -31,25 +53,17 @@
       </button>
 
       <aside id="workbench" class="workbench" aria-label="Controles de diseño cerámico">
-        <section class="control-block">
-          <h2>Diseño</h2>
-          <div id="design-list" class="design-list" role="radiogroup" aria-label="Seleccionar diseño"></div>
-          <div id="upload-box" class="upload-box" hidden>
-            <label for="design-file-input" class="upload-drop">
-              <span id="upload-label">Elegir imagen PNG o JPG</span>
-              <input id="design-file-input" type="file" accept="image/png,image/jpeg,image/webp" />
-            </label>
-          </div>
+        <section id="upload-box" class="control-block" hidden>
+          <h2>Imagen en la taza</h2>
+          <label for="design-file-input" class="upload-drop">
+            <span id="upload-label">Elegir imagen PNG o JPG</span>
+            <input id="design-file-input" type="file" accept="image/png,image/jpeg,image/webp" />
+          </label>
         </section>
 
         <section class="control-block">
           <h2>Vistas rápidas</h2>
-          <div id="camera-presets" class="preset-grid">
-            <button type="button" data-preset="full" class="is-active">Completa</button>
-            <button type="button" data-preset="hands">Manos</button>
-            <button type="button" data-preset="guitar">Guitarra</button>
-            <button type="button" data-preset="card">Carta</button>
-          </div>
+          <div id="camera-presets" class="preset-grid"></div>
           <label class="toggle-row">
             <input id="turntable-toggle" type="checkbox" />
             <span>Girar 360°</span>
@@ -63,7 +77,7 @@
           <div class="slider-row">
             <label for="relief-slider">
               <span>Relieve cerámico</span>
-              <output id="relief-value" for="relief-slider">1.0x</output>
+              <output id="relief-value" for="relief-slider">1.00x</output>
             </label>
             <input
               id="relief-slider"
@@ -97,6 +111,63 @@
           <p id="capture-status" class="capture-status" role="status" aria-live="polite"></p>
         </section>
       </aside>
+
+      <section
+        id="references-dock"
+        class="references-dock"
+        aria-label="Imágenes de referencia"
+        data-collapsed="false"
+      >
+        <div class="references-header">
+          <div class="references-meta">
+            <h2>Referencias</h2>
+            <span id="ref-mug-tag" class="ref-mug-tag">Taza 1</span>
+            <span id="ref-count" class="ref-count">0</span>
+          </div>
+          <div class="references-actions">
+            <label class="ref-add-btn" for="ref-file-input">
+              <span>+ Imagen</span>
+              <input id="ref-file-input" type="file" accept="image/*" multiple />
+            </label>
+            <button
+              id="ref-toggle-btn"
+              class="ref-toggle-btn"
+              type="button"
+              aria-expanded="true"
+              aria-controls="ref-strip"
+            >
+              Ocultar
+            </button>
+          </div>
+        </div>
+        <div id="ref-strip" class="references-strip" role="list" aria-label="Miniaturas de referencia"></div>
+      </section>
+
+      <div
+        id="ref-lightbox"
+        class="ref-lightbox"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-label="Referencia ampliada"
+      >
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Cerrar vista ampliada">
+          ×
+        </button>
+        <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Referencia anterior">
+          ‹
+        </button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" alt="" />
+          <figcaption class="lightbox-caption">
+            <span id="lightbox-label"></span>
+            <span id="lightbox-counter" class="lightbox-counter"></span>
+          </figcaption>
+        </figure>
+        <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Siguiente referencia">
+          ›
+        </button>
+      </div>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>
