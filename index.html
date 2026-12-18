@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muggy — Taller de Tazas 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="studio-shell" data-backdrop="dark">
+      <canvas id="studio-canvas" aria-label="Visor 3D interactivo de taza cerámica"></canvas>
+
+      <header class="studio-title">
+        <h1>Muggy</h1>
+        <p id="active-design-caption">Choso — Sangre Perforante</p>
+      </header>
+
+      <button
+        id="panel-toggle"
+        class="panel-toggle"
+        type="button"
+        aria-expanded="true"
+        aria-controls="workbench"
+      >
+        Ocultar panel
+      </button>
+
+      <aside id="workbench" class="workbench" aria-label="Controles de diseño cerámico">
+        <section class="control-block">
+          <h2>Diseño</h2>
+          <div id="design-list" class="design-list" role="radiogroup" aria-label="Seleccionar diseño"></div>
+          <div id="upload-box" class="upload-box" hidden>
+            <label for="design-file-input" class="upload-drop">
+              <span id="upload-label">Elegir imagen PNG o JPG</span>
+              <input id="design-file-input" type="file" accept="image/png,image/jpeg,image/webp" />
+            </label>
+          </div>
+        </section>
+
+        <section class="control-block">
+          <h2>Vistas rápidas</h2>
+          <div id="camera-presets" class="preset-grid">
+            <button type="button" data-preset="full" class="is-active">Completa</button>
+            <button type="button" data-preset="hands">Manos</button>
+            <button type="button" data-preset="guitar">Guitarra</button>
+            <button type="button" data-preset="card">Carta</button>
+          </div>
+          <label class="toggle-row">
+            <input id="turntable-toggle" type="checkbox" />
+            <span>Girar 360°</span>
+          </label>
+        </section>
+
+        <section class="control-block">
+          <h2>Cerámica y relieve</h2>
+          <div id="swatch-row" class="swatch-row" role="group" aria-label="Color de esmalte base"></div>
+
+          <div class="slider-row">
+            <label for="relief-slider">
+              <span>Relieve cerámico</span>
+              <output id="relief-value" for="relief-slider">1.0x</output>
+            </label>
+            <input
+              id="relief-slider"
+              type="range"
+              min="0.6"
+              max="1.6"
+              step="0.05"
+              value="1.0"
+            />
+          </div>
+
+          <div id="finish-group" class="segmented-row" role="group" aria-label="Acabado del esmalte">
+            <button type="button" data-finish="glossy" class="is-active">Brillante</button>
+            <button type="button" data-finish="satin">Satinado</button>
+            <button type="button" data-finish="matte">Mate</button>
+          </div>
+
+          <div id="backdrop-group" class="segmented-row" role="group" aria-label="Fondo del estudio">
+            <button type="button" data-backdrop="dark" class="is-active">Estudio oscuro</button>
+            <button type="button" data-backdrop="light">Luz día</button>
+          </div>
+        </section>
+
+        <section id="layers-section" class="control-block">
+          <h2>Piezas en relieve</h2>
+          <div id="layers-list" class="layers-list"></div>
+        </section>
+
+        <section class="control-block action-block">
+          <button id="capture-btn" type="button" class="capture-btn">Guardar captura PNG</button>
+          <p id="capture-status" class="capture-status" role="status" aria-live="polite"></p>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
